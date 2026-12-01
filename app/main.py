@@ -57,15 +57,16 @@ def cosine(a, b):
 def retrieve(question):
     if not DB.exists():
         return []
-    db = sqlite3.connect(DB)
+    db = sqlite3.connect(f'file:{DB}?mode=ro', uri=True)
     db.row_factory = sqlite3.Row
     try:
         model_row = db.execute('SELECT value FROM metadata WHERE key="embedding_model"').fetchone()
         if not model_row:
             return []
-        vector = embed_many([question], model_row['value'])[0]
+        vectors = embed_many([question], model_row['value'])
+        vector = vectors[0] if vectors else None
         records = db.execute('SELECT id, document, page, text, embedding FROM chunks').fetchall()
-        # Semantic ranking handles paraphrases; FTS supplies a small exact-term boost.
+        # Semantic ranking handles paraphrases; FTS supplies a small exact-term boost (or primary rank when fastembed is absent).
         terms = re.findall(r'\w+', question.lower())
         lexical = set()
         if terms:
@@ -75,7 +76,10 @@ def retrieve(question):
                     lexical = {r[0] for r in db.execute('SELECT rowid FROM chunks_fts WHERE chunks_fts MATCH ? LIMIT 30', (query,))}
             except sqlite3.OperationalError:
                 pass
-        ranked = sorted(records, key=lambda r: cosine(vector, json.loads(r['embedding'])) + (0.025 if r['id'] in lexical else 0), reverse=True)
+        if vector is None:
+            ranked = sorted(records, key=lambda r: 1 if r['id'] in lexical else 0, reverse=True)
+        else:
+            ranked = sorted(records, key=lambda r: cosine(vector, json.loads(r['embedding'])) + (0.025 if r['id'] in lexical else 0), reverse=True)
         return [{'id': r['id'], 'document': r['document'], 'page': r['page'], 'text': r['text']} for r in ranked[:8]]
     finally:
         db.close()

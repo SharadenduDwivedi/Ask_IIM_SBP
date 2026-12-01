@@ -1,0 +1,6 @@
+brag-output/
+venv/
+.venv/
+.env
+__pycache__/
+*.pyc

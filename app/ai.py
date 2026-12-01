@@ -4,18 +4,26 @@ import os
 import re
 from functools import lru_cache
 
-from fastembed import TextEmbedding
+try:
+    from fastembed import TextEmbedding
+except ImportError:
+    TextEmbedding = None
 from openai import OpenAI
 
 
 @lru_cache(maxsize=2)
 def embedding_model(name):
+    if TextEmbedding is None:
+        return None
     return TextEmbedding(model_name=name)
 
 
 def embed_many(texts, model=None):
     model = model or os.getenv('LOCAL_EMBEDDING_MODEL', 'BAAI/bge-small-en-v1.5')
-    return [vector.tolist() for vector in embedding_model(model).embed(texts)]
+    embedder = embedding_model(model)
+    if embedder is None:
+        return None
+    return [vector.tolist() for vector in embedder.embed(texts)]
 
 
 def chat_text(messages):
