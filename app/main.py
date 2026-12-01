@@ -68,16 +68,16 @@ def retrieve(question):
         records = db.execute('SELECT id, document, page, text, embedding FROM chunks').fetchall()
         # Semantic ranking handles paraphrases; FTS supplies a small exact-term boost (or primary rank when fastembed is absent).
         terms = re.findall(r'\w+', question.lower())
-        lexical = set()
+        lexical = {}
         if terms:
             try:
                 query = ' OR '.join('"' + t.replace('"', '') + '"' for t in terms[:12] if len(t) > 2)
                 if query:
-                    lexical = {r[0] for r in db.execute('SELECT rowid FROM chunks_fts WHERE chunks_fts MATCH ? LIMIT 30', (query,))}
+                    lexical = {r[0]: r[1] for r in db.execute('SELECT rowid, -bm25(chunks_fts) FROM chunks_fts WHERE chunks_fts MATCH ? ORDER BY bm25(chunks_fts) LIMIT 30', (query,))}
             except sqlite3.OperationalError:
                 pass
         if vector is None:
-            ranked = sorted(records, key=lambda r: 1 if r['id'] in lexical else 0, reverse=True)
+            ranked = sorted(records, key=lambda r: lexical.get(r['id'], 0), reverse=True)
         else:
             ranked = sorted(records, key=lambda r: cosine(vector, json.loads(r['embedding'])) + (0.025 if r['id'] in lexical else 0), reverse=True)
         return [{'id': r['id'], 'document': r['document'], 'page': r['page'], 'text': r['text']} for r in ranked[:8]]
