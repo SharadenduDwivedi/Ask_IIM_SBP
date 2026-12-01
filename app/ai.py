@@ -17,13 +17,28 @@ _LOCAL_MODEL_INDEX = 0
 _KV_KEY = 'openrouter:model_index'
 
 
-def _model_queue():
-    raw = os.getenv('OPENROUTER_MODELS', '').strip()
-    if raw:
-        models = [m.strip() for m in raw.split(',') if m.strip()]
-        if models:
-            return models
-    return [os.getenv('OPENROUTER_MODEL', 'openrouter/free').strip() or 'openrouter/free']
+def has_api_key():
+    return bool(os.getenv('GEMINI_API_KEY') or os.getenv('OPENROUTER_API_KEY'))
+
+
+def _provider_config():
+    gemini_key = os.getenv('GEMINI_API_KEY', '').strip()
+    openrouter_key = os.getenv('OPENROUTER_API_KEY', '').strip()
+    if gemini_key:
+        raw = os.getenv('GEMINI_MODELS', '').strip()
+        models = [m.strip() for m in raw.split(',') if m.strip()] if raw else [
+            os.getenv('GEMINI_MODEL', 'gemini-2.5-flash').strip() or 'gemini-2.5-flash',
+            'gemini-2.5-flash-lite',
+            'gemini-2.0-flash',
+        ]
+        return gemini_key, 'https://generativelanguage.googleapis.com/v1beta/openai/', models
+    if openrouter_key:
+        raw = os.getenv('OPENROUTER_MODELS', '').strip()
+        models = [m.strip() for m in raw.split(',') if m.strip()] if raw else [
+            os.getenv('OPENROUTER_MODEL', 'openrouter/free').strip() or 'openrouter/free'
+        ]
+        return openrouter_key, 'https://openrouter.ai/api/v1', models
+    raise RuntimeError('Set GEMINI_API_KEY or OPENROUTER_API_KEY in .env to enable chat.')
 
 
 def _kv_creds():
@@ -77,13 +92,10 @@ def embed_many(texts, model=None):
 
 
 def chat_text(messages):
-    key = os.getenv('OPENROUTER_API_KEY')
-    if not key:
-        raise RuntimeError('Set OPENROUTER_API_KEY in .env to enable chat.')
-    models = _model_queue()
+    key, base_url, models = _provider_config()
     total = len(models)
     idx = _kv_get_index(total)
-    client = OpenAI(api_key=key, base_url='https://openrouter.ai/api/v1', timeout=8)
+    client = OpenAI(api_key=key, base_url=base_url, timeout=8)
 
     last_error = None
     for attempt in range(total):

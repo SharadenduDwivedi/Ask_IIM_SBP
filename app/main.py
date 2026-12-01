@@ -12,7 +12,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .ai import chat_json, chat_text, embed_many
+from .ai import chat_json, chat_text, embed_many, has_api_key
 from .ingest import APPROVED, DB, ROOT, current_fingerprint
 
 load_dotenv(ROOT / '.env')
@@ -173,7 +173,7 @@ def status():
             row = db.execute('SELECT value FROM metadata WHERE key="fingerprint"').fetchone()
             has_pdfs = any(APPROVED.glob('*.pdf'))
             fresh = bool(row and row[0] == current_fingerprint()) if has_pdfs else bool(count)
-    return {'ready': bool(count and fresh and os.getenv('OPENROUTER_API_KEY')), 'passages': count if fresh else 0, 'needs_reindex': bool(count and not fresh), 'contacts': len(contacts())}
+    return {'ready': bool(count and fresh and has_api_key()), 'passages': count if fresh else 0, 'needs_reindex': bool(count and not fresh), 'contacts': len(contacts())}
 
 
 @app.post('/api/chat')
@@ -184,7 +184,7 @@ def chat(payload: ChatRequest):
     if emergency_intent:
         return emergency_response(emergency_intent, question)
     context = {'intent':'general', 'user_type':None, 'programme':None, 'topic':None, 'information_needed':None}
-    if os.getenv('OPENROUTER_API_KEY'):
+    if has_api_key():
         try:
             classified = classify(question, history)
             if isinstance(classified, dict):
@@ -203,10 +203,10 @@ def chat(payload: ChatRequest):
         return unresolved({'intent':'general'}, 'The approved documents have changed. Please ask an administrator to re-index them before I answer.', [], emergency=emergency, question=question)
     if not state['passages']:
         return unresolved({'intent':'general','user_type':None,'programme':None,'topic':None,'information_needed':None}, 'No approved documents have been indexed yet.', [], emergency=emergency, question=question)
-    if not os.getenv('OPENROUTER_API_KEY'):
+    if not has_api_key():
         if emergency:
             return unresolved({'intent':'emergency'}, 'I cannot check the approved documents right now.', [], emergency=True, question=question)
-        raise HTTPException(503, 'Set OPENROUTER_API_KEY in .env to enable chat.')
+        raise HTTPException(503, 'Set GEMINI_API_KEY or OPENROUTER_API_KEY in .env to enable chat.')
     try:
         passages = retrieve(question)
         if not passages:
@@ -254,7 +254,7 @@ def unresolved(context, explanation, sources, directory=None, emergency=False, q
     medical_query = bool(re.search(r'\b(?:medical|health cent(?:re|er)|doctor|nurse|ambulance)\b', question, re.IGNORECASE))
     # Route using the structured directory; the model chooses among supplied IDs only.
     routed = None
-    if not matches and not medical_query and directory and os.getenv('OPENROUTER_API_KEY'):
+    if not matches and not medical_query and directory and has_api_key():
         try:
             options = [{'id':c.get('id'), 'office':c.get('office'), 'topics':c.get('topics', []), 'description':c.get('description', '')} for c in directory]
             chosen = chat_json([{'role':'system','content':'Select the single most relevant contact ID from the supplied directory for the unresolved question. Return JSON {"id": string|null}. Use null if none clearly matches.'},
