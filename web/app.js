@@ -83,6 +83,24 @@ function renderAnswer(content, data) {
     content.append(alert);
   } else {
     content.append(node('p', '', data.answer || 'I could not complete that answer.'));
+    if (window.speechSynthesis && data.answer) {
+      const tts = node('button', 'tts-btn', '🔊 Listen');
+      tts.type = 'button';
+      tts.addEventListener('click', () => {
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+          tts.textContent = '🔊 Listen';
+          return;
+        }
+        const u = new SpeechSynthesisUtterance(data.answer.replace(/\[S\d+\]/g, ''));
+        u.lang = 'en-IN';
+        u.onend = () => { tts.textContent = '🔊 Listen'; };
+        u.onerror = () => { tts.textContent = '🔊 Listen'; };
+        tts.textContent = '⏹ Stop';
+        window.speechSynthesis.speak(u);
+      });
+      content.append(tts);
+    }
   }
   if (data.sources?.length) {
     const card = node('section', 'meta-card'); card.append(node('div', 'meta-heading', 'SOURCES FROM APPROVED DOCUMENTS'));
@@ -106,6 +124,16 @@ function renderAnswer(content, data) {
       card.append(entry);
     }
     content.append(card);
+  }
+  if (data.follow_ups?.length) {
+    const wrap = node('div', 'followup-chips');
+    for (const q of data.follow_ups) {
+      const chip = node('button', 'followup-chip', q);
+      chip.type = 'button';
+      chip.addEventListener('click', () => ask(q));
+      wrap.append(chip);
+    }
+    content.append(wrap);
   }
   bottom();
 }

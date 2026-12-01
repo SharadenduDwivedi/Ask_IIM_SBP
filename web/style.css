@@ -18,3 +18,9 @@
 #mic.recording{background:#a43a28;color:#fff;border-color:#a43a28}
 .sign-out{margin-left:auto;background:none;border:0;color:#4e7961;font-size:12px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:6px}
 .sign-out:hover{background:#e1ece4;color:#125f49}
+
+.tts-btn{margin-top:6px;background:#eef5f0;color:#125f49;border:1px solid #cfe0d5;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer}
+.tts-btn:hover{background:#dfece3}
+.followup-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.followup-chip{background:#f0f5f1;color:#125f49;border:1px solid #cfe0d5;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;cursor:pointer;text-align:left}
+.followup-chip:hover{background:#dfece3;border-color:#68a88d}
