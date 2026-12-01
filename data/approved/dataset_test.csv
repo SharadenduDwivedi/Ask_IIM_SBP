@@ -1,0 +1,55 @@
+query,intent,user_type,expected_action,expected_source_chunk,expected_unit
+Which exam scores are accepted for MBA entry?,admission,prospective,ANSWER,E01,
+What happens after I get shortlisted for the interview?,admission,prospective,ANSWER,S01,
+Minimum percentile for an interview call in the OBC category?,admission,prospective,ANSWER,S02,
+Which courses can I study here besides the MBA?,programmes,prospective,ANSWER,P00,
+Is there a weekend programme for people who are working?,programmes,prospective,ANSWER,P03,
+Do you have a four-year undergraduate degree?,programmes,prospective,ANSWER,P06,
+What does the Executive MBA cost in total?,fees_finance,prospective,ANSWER,F03,
+What is the total course fee of the MBA 2025-27?,fees_finance,parent,ANSWER,F01,
+Is the money for the room and meals extra?,fees_finance,parent,ANSWER,F04,
+Are there any fee concessions for meritorious students?,scholarship,prospective,ESCALATE,,Finance Office / Student Affairs
+Where can I apply for financial assistance?,scholarship,student,ESCALATE,,Finance Office / Student Affairs
+Do you give bursaries to economically weaker students?,scholarship,parent,ESCALATE,,Finance Office / Student Affairs
+What were the salary figures for the last graduating batch?,placement,prospective,ANSWER,PL01,
+Which firms hire from the campus?,placement,parent,ANSWER,PL02,
+Which industries do students mostly join?,placement,prospective,ANSWER,PL03,
+How many classes can I miss before being debarred?,academics,student,ESCALATE,,Programme Office
+Who decides my course schedule?,academics,student,ESCALATE,,Programme Office
+How are grades awarded?,academics,student,ESCALATE,,Programme Office
+My daughter has joined the MBA programme and wants to know whether she can leave campus after dinner. What are the rules?,hostel_policy,parent,ESCALATE,,Hostel Administration
+Is it okay for my mother to stay in my room for a night?,hostel_policy,student,ESCALATE,,Hostel Administration
+Are rooms shared or single for freshers?,hostel_policy,parent,ESCALATE,,Hostel Administration
+The geyser in my bathroom is broken.,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+My door lock is jammed.,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+Water is leaking from the ceiling of my room.,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+My son is running a very high fever and it is 2 AM.,medical_emergency,parent,ESCALATE,,Medical Centre
+"I have severe stomach pain, need help immediately.",medical_emergency,student,ESCALATE,,Medical Centre
+Is the medical centre open 24 hours?,medical_emergency,parent,ESCALATE,,Medical Centre
+My bicycle got stolen from outside the block.,security,student,ESCALATE,,Security Office
+Who do I report ragging to?,security,student,ESCALATE,,Security Office
+I saw a suspicious person near the girls' hostel.,security,student,ESCALATE,,Security Office
+I cannot log in to the LMS.,it_support,student,ESCALATE,,IT Services
+When is the IT help desk open?,it_support,student,ANSWER,C02,
+My internet in the hostel is not working.,it_support,student,ESCALATE,,IT Services
+Till what time is the library open?,library,student,ESCALATE,,Library
+Can I renew a borrowed book online?,library,student,ESCALATE,,Library
+How many journals can I read online?,library,student,ESCALATE,,Library
+What do they serve for breakfast in the mess?,food_mess,parent,ESCALATE,,Hostel Administration / Mess Committee
+Who do I tell about unhygienic food?,food_mess,student,ESCALATE,,Hostel Administration / Mess Committee
+Is there an option for non-vegetarian meals?,food_mess,student,ESCALATE,,Hostel Administration / Mess Committee
+How can I get to the campus from Sambalpur station?,transport,parent,ESCALATE,,Administration / Student Affairs
+Is there a bus for students to go to town?,transport,student,ESCALATE,,Administration / Student Affairs
+Can my father drop me off by car inside the campus?,transport,student,ESCALATE,,Administration / Student Affairs
+How can I become a member of a student committee?,student_affairs,student,ESCALATE,,Student Affairs Office
+Are there cultural fests?,student_affairs,prospective,ESCALATE,,Student Affairs Office
+Where can I get counselling support?,student_affairs,student,ESCALATE,,Student Affairs Office
+Please transfer me to a person.,human_request,parent,ESCALATE,,Student Affairs Office (general routing)
+Give me the contact number of the right person.,human_request,student,ESCALATE,,Student Affairs Office (general routing)
+Who should I speak to about this problem?,human_request,student,ESCALATE,,Student Affairs Office (general routing)
+Recommend a good movie to watch.,out_of_scope,student,DECLINE,,
+What is the stock price of Reliance?,out_of_scope,student,DECLINE,,
+Translate this sentence into French.,out_of_scope,student,DECLINE,,
+Something is wrong.,ambiguous,student,CLARIFY,,
+I need help.,ambiguous,parent,CLARIFY,,
+Can I do that?,ambiguous,parent,CLARIFY,,

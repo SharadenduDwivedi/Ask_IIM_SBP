@@ -1,0 +1,134 @@
+query,intent,user_type,expected_action,expected_source_chunk,expected_unit
+What is the admission process for the MBA?,admission,prospective,ANSWER,S01,
+How do I apply to IIM Sambalpur?,admission,prospective,ANSWER,S01,
+Is CAT compulsory for MBA admission?,admission,prospective,ANSWER,E01,
+When are the personal interviews held?,admission,prospective,ANSWER,S01,
+What is the selection criteria for the final merit list?,admission,prospective,ANSWER,S01,
+What is the CAT cutoff for the general category?,admission,prospective,ANSWER,S02,
+Do reserved category candidates get any relaxation?,admission,parent,ANSWER,S03,
+What percentage do I need in graduation to apply?,admission,prospective,ANSWER,E01,
+Who is eligible to apply?,admission,prospective,ANSWER,E01,
+What is the eligibility for the Executive MBA?,admission,prospective,ANSWER,E02,
+Am I eligible if I am in my final year of graduation?,admission,prospective,ANSWER,E01,
+What programmes does IIM Sambalpur offer?,programmes,prospective,ANSWER,P00,
+Is there an MBA for working professionals?,programmes,prospective,ANSWER,P03,
+Tell me about the Executive MBA,programmes,prospective,ANSWER,P04,
+Does the institute offer a PhD?,programmes,prospective,ANSWER,P07,
+Is there a BS course in data science?,programmes,prospective,ANSWER,P06,
+What is the duration of the MBA?,programmes,parent,ANSWER,P01,
+What is the MBA in Business Analytics?,programmes,prospective,ANSWER,P02,
+Are there short management development programmes?,programmes,prospective,ANSWER,P08,
+What is the total fee for the MBA?,fees_finance,parent,ANSWER,F01,
+How much does the Executive MBA cost?,fees_finance,prospective,ANSWER,F03,
+What are the MBA Business Analytics fees?,fees_finance,prospective,ANSWER,F02,
+Are hostel and mess charges included in the fee?,fees_finance,parent,ANSWER,F04,
+I haven't received my fee refund.,fees_finance,student,ESCALATE,,Finance Office
+How can I pay my fee instalment?,fees_finance,student,ESCALATE,,Finance Office
+My fee payment failed but money was deducted.,fees_finance,student,ESCALATE,,Finance Office
+Are scholarships available for MBA students?,scholarship,prospective,ESCALATE,,Finance Office / Student Affairs
+Is there a fee waiver for SC/ST students?,scholarship,parent,ESCALATE,,Finance Office / Student Affairs
+How do I apply for a merit scholarship?,scholarship,student,ESCALATE,,Finance Office / Student Affairs
+Does the institute offer education loan support?,scholarship,parent,ESCALATE,,Finance Office / Student Affairs
+Can I get financial aid if my family income is low?,scholarship,parent,ESCALATE,,Finance Office / Student Affairs
+Are there any scholarships for women candidates?,scholarship,prospective,ESCALATE,,Finance Office / Student Affairs
+What is the last date for scholarship application?,scholarship,prospective,ESCALATE,,Finance Office / Student Affairs
+What is the average package?,placement,prospective,ANSWER,PL01,
+What is the highest CTC offered last year?,placement,prospective,ANSWER,PL01,
+Which companies visit for placements?,placement,parent,ANSWER,PL02,
+Which sectors recruit the most graduates?,placement,prospective,ANSWER,PL03,
+How many recruiters came for campus placement?,placement,parent,ANSWER,PL01,
+What is the median salary of the MBA batch?,placement,prospective,ANSWER,PL01,
+Does the placement office help with internships?,placement,student,ESCALATE,,Placement Office
+What is the attendance requirement?,academics,student,ESCALATE,,Programme Office
+How many credits are there in the first term?,academics,student,ESCALATE,,Programme Office
+Who is my programme coordinator?,academics,student,ESCALATE,,Programme Office
+How do I get my transcript?,academics,student,ESCALATE,,Programme Office
+What is the grading system?,academics,student,ESCALATE,,Programme Office
+Can I change my elective after registration?,academics,student,ESCALATE,,Programme Office
+When are the term-end exams?,academics,student,ESCALATE,,Programme Office
+Can my parents visit me in the hostel?,hostel_policy,parent,ESCALATE,,Hostel Administration
+What time do students have to return to the hostel?,hostel_policy,parent,ESCALATE,,Hostel Administration
+Can I go outside campus after 10 PM?,hostel_policy,student,ESCALATE,,Hostel Administration
+Can first-year students get single rooms?,hostel_policy,student,ESCALATE,,Hostel Administration
+Is the hostel air conditioned?,hostel_policy,parent,ESCALATE,,Hostel Administration
+Are visitors allowed to stay overnight?,hostel_policy,parent,ESCALATE,,Hostel Administration
+What are the hostel facilities?,hostel_policy,parent,ESCALATE,,Hostel Administration
+What are the hostel charges per year?,hostel_policy,parent,ESCALATE,,Hostel Administration
+My hostel room AC is not working.,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+The tap in my room is leaking.,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+Whom should I contact if my room has a problem?,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+"My room light is fused, who fixes it?",hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+There is a cockroach problem in my room.,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+What happens if I lose my hostel key?,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+My room fan is making a loud noise.,hostel_maintenance,student,ESCALATE,,Hostel Administration / Maintenance
+My daughter has a serious medical problem and I need immediate assistance.,medical_emergency,parent,ESCALATE,,Medical Centre
+Who should I call if my son falls sick at midnight?,medical_emergency,parent,ESCALATE,,Medical Centre
+I am having chest pain in my room.,medical_emergency,student,ESCALATE,,Medical Centre
+What happens if I have a medical emergency at night?,medical_emergency,parent,ESCALATE,,Medical Centre
+Is there a doctor on campus?,medical_emergency,parent,ESCALATE,,Medical Centre
+"My roommate fainted, please help.",medical_emergency,student,ESCALATE,,Medical Centre
+I need an ambulance right now.,medical_emergency,student,ESCALATE,,Medical Centre
+Someone stole my laptop from the hostel.,security,student,ESCALATE,,Security Office
+I feel unsafe walking on campus at night.,security,student,ESCALATE,,Security Office
+Who handles campus security complaints?,security,parent,ESCALATE,,Security Office
+A stranger entered the hostel block.,security,student,ESCALATE,,Security Office
+I want to report a harassment incident.,security,student,ESCALATE,,Security Office
+Can my parents' vehicle enter the campus?,security,parent,ESCALATE,,Security Office
+My bike was damaged in the parking area.,security,student,ESCALATE,,Security Office
+My campus wifi is not connecting.,it_support,student,ESCALATE,,IT Services
+I forgot my student portal password.,it_support,student,ESCALATE,,IT Services
+What are the IT helpdesk timings?,it_support,student,ANSWER,C02,
+My laptop cannot connect to the institute network.,it_support,student,ESCALATE,,IT Services
+How do I reset my institute email password?,it_support,student,ESCALATE,,IT Services
+Where is the IT department located?,it_support,student,ANSWER,C02,
+The projector in my classroom is not working.,it_support,student,ESCALATE,,IT Services
+What are the library opening hours?,library,student,ESCALATE,,Library
+How many books can I borrow?,library,student,ESCALATE,,Library
+Can I access e-journals from my hostel?,library,student,ESCALATE,,Library
+"I lost a library book, what should I do?",library,student,ESCALATE,,Library
+Is there a fine for late return of books?,library,student,ESCALATE,,Library
+How do I get a library card?,library,student,ESCALATE,,Library
+Is there a reading room open at night?,library,student,ESCALATE,,Library
+What is served in the mess?,food_mess,parent,ESCALATE,,Hostel Administration / Mess Committee
+Is there a Jain food option in the mess?,food_mess,student,ESCALATE,,Hostel Administration / Mess Committee
+"The mess food quality is poor, whom do I complain to?",food_mess,student,ESCALATE,,Hostel Administration / Mess Committee
+What are the mess timings?,food_mess,student,ESCALATE,,Hostel Administration / Mess Committee
+Can I get a vegetarian-only mess?,food_mess,student,ESCALATE,,Hostel Administration / Mess Committee
+Is there a canteen on campus?,food_mess,prospective,ESCALATE,,Hostel Administration / Mess Committee
+Can parents have meals in the mess when they visit?,food_mess,parent,ESCALATE,,Hostel Administration / Mess Committee
+Is there a bus from Sambalpur railway station to campus?,transport,parent,ESCALATE,,Administration / Student Affairs
+How do I reach the campus from the airport?,transport,parent,ESCALATE,,Administration / Student Affairs
+Does the institute provide a shuttle service?,transport,student,ESCALATE,,Administration / Student Affairs
+Can I bring my own car to campus?,transport,student,ESCALATE,,Administration / Student Affairs
+Is there a pickup arranged for new students?,transport,parent,ESCALATE,,Administration / Student Affairs
+What is the nearest railway station?,transport,prospective,ESCALATE,,Administration / Student Affairs
+Are there local transport options to the city?,transport,student,ESCALATE,,Administration / Student Affairs
+What clubs are there on campus?,student_affairs,prospective,ESCALATE,,Student Affairs Office
+How do I join the entrepreneurship cell?,student_affairs,student,ESCALATE,,Student Affairs Office
+Can I start a new student club?,student_affairs,student,ESCALATE,,Student Affairs Office
+Who organizes cultural events?,student_affairs,student,ESCALATE,,Student Affairs Office
+How do I apply for a leave of absence?,student_affairs,student,ESCALATE,,Student Affairs Office
+Are there sports facilities?,student_affairs,prospective,ESCALATE,,Student Affairs Office
+Is there a student counselling service?,student_affairs,student,ESCALATE,,Student Affairs Office
+Who do I contact for this?,human_request,student,ESCALATE,,Student Affairs Office (general routing)
+I want to talk to a human.,human_request,student,ESCALATE,,Student Affairs Office (general routing)
+Can I speak to someone from the office?,human_request,parent,ESCALATE,,Student Affairs Office (general routing)
+Connect me to an agent.,human_request,student,ESCALATE,,Student Affairs Office (general routing)
+Please give me a phone number to call.,human_request,parent,ESCALATE,,Student Affairs Office (general routing)
+Who handles this issue?,human_request,student,ESCALATE,,Student Affairs Office (general routing)
+"I need to speak to an official, not a bot.",human_request,parent,ESCALATE,,Student Affairs Office (general routing)
+Which laptop should I buy?,out_of_scope,student,DECLINE,,
+Who will win the IPL this year?,out_of_scope,student,DECLINE,,
+Write a poem about the moon.,out_of_scope,student,DECLINE,,
+What is the weather in Delhi tomorrow?,out_of_scope,student,DECLINE,,
+How do I cook biryani?,out_of_scope,student,DECLINE,,
+Tell me a joke.,out_of_scope,student,DECLINE,,
+What is the best phone under 20000?,out_of_scope,student,DECLINE,,
+I have a problem with my room.,ambiguous,student,CLARIFY,,
+I have a problem.,ambiguous,student,CLARIFY,,
+Can you help me?,ambiguous,student,CLARIFY,,
+I need information.,ambiguous,parent,CLARIFY,,
+It is not working.,ambiguous,student,CLARIFY,,
+What are the rules?,ambiguous,parent,CLARIFY,,
+Is it allowed?,ambiguous,parent,CLARIFY,,
+Tell me more.,ambiguous,prospective,CLARIFY,,

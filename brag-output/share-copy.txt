@@ -1,0 +1,1 @@
+Built Sambalpur Assist — a source-grounded admissions and student support chatbot for IIM Sambalpur. It retrieves passages from approved PDFs with page citations and routes unresolved questions to verified campus offices.

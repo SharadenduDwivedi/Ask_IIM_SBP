@@ -1,0 +1,17 @@
+issue,intent,responsible_unit,role,contact_channel,verified,source
+Admission query,admission,Admissions Office,Admissions Officer,admissionoffice@iimsambalpur.ac.in,True,careerlauncher.com (quotes IIM-S notice)
+Programme information,programmes,Admissions Office,Admissions Officer,admissionoffice@iimsambalpur.ac.in,True,careerlauncher.com (quotes IIM-S notice)
+Fee / refund / payment issue,fees_finance,Finance Office,Finance Desk,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Scholarship / financial aid,scholarship,Finance Office / Student Affairs,Financial Aid Desk,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Placement / internship,placement,Placement Office,Placement Coordinator,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Academic issue,academics,Programme Office,Programme Coordinator,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Hostel rules / visitors / allotment,hostel_policy,Hostel Administration,Hostel Administrator,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Hostel maintenance,hostel_maintenance,Hostel Administration / Maintenance,Hostel Administrator,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Medical emergency,medical_emergency,Medical Centre,Emergency Desk,Call 112 (national emergency number) now. The campus Medical Centre number is not yet verified - use the official Contact page of IIM Sambalpur,True,112 = national emergency number; campus number unverified
+Security / safety,security,Security Office,Security In-charge,If you are in danger call 112. The Security Office number is not yet verified - use the official Contact page of IIM Sambalpur,True,112 = national emergency number
+IT problem,it_support,IT Services,IT Helpdesk,"3rd Floor, Library Building; 09:30-17:30 Mon-Sat; itdept.iimsambalpur.ac.in",True,itdept.iimsambalpur.ac.in
+Library,library,Library,Librarian,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Mess / food,food_mess,Hostel Administration / Mess Committee,Mess In-charge,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Transport / travel,transport,Administration / Student Affairs,Transport Coordinator,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+Clubs / student life / counselling,student_affairs,Student Affairs Office,Student Affairs Officer,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-
+General routing (unknown issue),human_request,Student Affairs Office (general routing),Helpdesk,NOT VERIFIED - obtain from official Contact page (iimsambalpur.ac.in > Contact) before go-live,False,-

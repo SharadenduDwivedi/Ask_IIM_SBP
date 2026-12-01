@@ -1,0 +1,53 @@
+[
+  {
+    "id": "girls_hostel_warden",
+    "office": "Warden (Girls Hostel)",
+    "topics": ["girls hostel", "hostel policy", "hostel safety", "hostel movement", "student grievance"],
+    "description": "Listed by IIM Sambalpur as a member of the Anti-Ragging and Student Grievance Redressal Committees; availability and hours are not stated.",
+    "phone": "+91 7008468939",
+    "source": "https://iimsambalpur.ac.in/about/committees"
+  },
+  {
+    "id": "boys_hostel_warden",
+    "office": "Warden (Boys Hostel)",
+    "topics": ["boys hostel", "hostel policy", "hostel safety", "hostel movement", "student grievance"],
+    "description": "Listed by IIM Sambalpur as a member of the Anti-Ragging and Student Grievance Redressal Committees; availability and hours are not stated.",
+    "phone": "+91 9426594925",
+    "source": "https://iimsambalpur.ac.in/about/committees"
+  },
+  {
+    "id": "student_grievance",
+    "office": "Student Grievance Redressal Committee",
+    "person": "Prof. Soumya Guha Deb (Chairperson)",
+    "topics": ["student grievance", "complaint", "student welfare"],
+    "phone": "+91 9938853926",
+    "source": "https://iimsambalpur.ac.in/about/committees"
+  },
+  {
+    "id": "anti_ragging",
+    "office": "National Anti-Ragging Helpline",
+    "topics": ["ragging", "harassment", "anti-ragging"],
+    "phone": "1800-180-5522",
+    "email": "helpline@antiragging.in",
+    "description": "Listed by IIM Sambalpur as a 24x7 national anti-ragging helpline, not a campus office.",
+    "source": "https://iimsambalpur.ac.in/about/committees"
+  },
+  {
+    "id": "cao_general",
+    "office": "Chief Administrative Officer",
+    "person": "Amrut Phalguni Mohanty",
+    "topics": ["administration", "general campus contact"],
+    "phone": "+91 70644 10810",
+    "email": "cao@iimsambalpur.ac.in",
+    "source": "https://bi.iimsambalpur.ac.in/contact"
+  },
+  {
+    "id": "india_emergency_112",
+    "office": "India Emergency Response Support System",
+    "topics": ["immediate medical emergency", "fire", "personal safety", "violence"],
+    "description": "National emergency response in India; this is not an IIM Sambalpur campus contact.",
+    "phone": "112",
+    "source": "https://www.mha.gov.in/emergency-response-support-system-erss",
+    "emergency_only": true
+  }
+]

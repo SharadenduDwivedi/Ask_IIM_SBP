@@ -1,0 +1,1413 @@
+{
+ "intent": {
+  "Rule-based keywords": {
+   "dev_cv": {
+    "acc": 0.7443609022556391,
+    "P": 0.8630335713669047,
+    "R": 0.73989898989899,
+    "F1": 0.7609847215239371
+   },
+   "test": {
+    "acc": 0.7777777777777778,
+    "P": 0.8862433862433863,
+    "R": 0.7777777777777778,
+    "F1": 0.7777777777777777
+   }
+  },
+  "TF-IDF + Logistic Regression": {
+   "dev_cv": {
+    "acc": 0.8195488721804511,
+    "P": 0.8464866923200257,
+    "R": 0.8182720057720058,
+    "F1": 0.8156757271459789
+   },
+   "test": {
+    "acc": 0.8333333333333334,
+    "P": 0.8851851851851851,
+    "R": 0.8333333333333334,
+    "F1": 0.8313492063492064
+   }
+  },
+  "LSA sentence-embedding + Logistic Regression": {
+   "dev_cv": {
+    "acc": 0.40601503759398494,
+    "P": 0.4074720033053366,
+    "R": 0.40611471861471865,
+    "F1": 0.3886856511985511
+   },
+   "test": {
+    "acc": 0.5555555555555556,
+    "P": 0.5388888888888889,
+    "R": 0.5555555555555556,
+    "F1": 0.5097883597883598
+   }
+  }
+ },
+ "best_clf": "TF-IDF + Logistic Regression",
+ "per_class": {
+  "admission": {
+   "P": 0.75,
+   "R": 1.0,
+   "F1": 0.8571428571428571,
+   "n": 3
+  },
+  "programmes": {
+   "P": 1.0,
+   "R": 1.0,
+   "F1": 1.0,
+   "n": 3
+  },
+  "fees_finance": {
+   "P": 1.0,
+   "R": 0.6666666666666666,
+   "F1": 0.8,
+   "n": 3
+  },
+  "scholarship": {
+   "P": 1.0,
+   "R": 0.6666666666666666,
+   "F1": 0.8,
+   "n": 3
+  },
+  "placement": {
+   "P": 1.0,
+   "R": 0.3333333333333333,
+   "F1": 0.5,
+   "n": 3
+  },
+  "academics": {
+   "P": 1.0,
+   "R": 0.6666666666666666,
+   "F1": 0.8,
+   "n": 3
+  },
+  "hostel_policy": {
+   "P": 0.6666666666666666,
+   "R": 0.6666666666666666,
+   "F1": 0.6666666666666666,
+   "n": 3
+  },
+  "hostel_maintenance": {
+   "P": 1.0,
+   "R": 1.0,
+   "F1": 1.0,
+   "n": 3
+  },
+  "medical_emergency": {
+   "P": 1.0,
+   "R": 0.6666666666666666,
+   "F1": 0.8,
+   "n": 3
+  },
+  "security": {
+   "P": 0.6666666666666666,
+   "R": 0.6666666666666666,
+   "F1": 0.6666666666666666,
+   "n": 3
+  },
+  "it_support": {
+   "P": 1.0,
+   "R": 1.0,
+   "F1": 1.0,
+   "n": 3
+  },
+  "library": {
+   "P": 1.0,
+   "R": 1.0,
+   "F1": 1.0,
+   "n": 3
+  },
+  "food_mess": {
+   "P": 1.0,
+   "R": 0.6666666666666666,
+   "F1": 0.8,
+   "n": 3
+  },
+  "transport": {
+   "P": 1.0,
+   "R": 1.0,
+   "F1": 1.0,
+   "n": 3
+  },
+  "student_affairs": {
+   "P": 0.75,
+   "R": 1.0,
+   "F1": 0.8571428571428571,
+   "n": 3
+  },
+  "human_request": {
+   "P": 0.5,
+   "R": 1.0,
+   "F1": 0.6666666666666666,
+   "n": 3
+  },
+  "out_of_scope": {
+   "P": 1.0,
+   "R": 1.0,
+   "F1": 1.0,
+   "n": 3
+  },
+  "ambiguous": {
+   "P": 0.6,
+   "R": 1.0,
+   "F1": 0.75,
+   "n": 3
+  }
+ },
+ "intent_errors": [
+  [
+   "Is the money for the room and meals extra?",
+   "fees_finance",
+   "admission"
+  ],
+  [
+   "Do you give bursaries to economically weaker students?",
+   "scholarship",
+   "human_request"
+  ],
+  [
+   "Which firms hire from the campus?",
+   "placement",
+   "security"
+  ],
+  [
+   "Which industries do students mostly join?",
+   "placement",
+   "hostel_policy"
+  ],
+  [
+   "How are grades awarded?",
+   "academics",
+   "student_affairs"
+  ],
+  [
+   "My daughter has joined the MBA programme and wants to know whether she can leave campus after dinner. What are the rules?",
+   "hostel_policy",
+   "ambiguous"
+  ],
+  [
+   "I have severe stomach pain, need help immediately.",
+   "medical_emergency",
+   "ambiguous"
+  ],
+  [
+   "Who do I report ragging to?",
+   "security",
+   "human_request"
+  ],
+  [
+   "Who do I tell about unhygienic food?",
+   "food_mess",
+   "human_request"
+  ]
+ ],
+ "intent_errors_rule": [
+  [
+   "Is the money for the room and meals extra?",
+   "fees_finance",
+   "hostel_policy"
+  ],
+  [
+   "Are there any fee concessions for meritorious students?",
+   "scholarship",
+   "fees_finance"
+  ],
+  [
+   "Do you give bursaries to economically weaker students?",
+   "scholarship",
+   "ambiguous"
+  ],
+  [
+   "Which firms hire from the campus?",
+   "placement",
+   "hostel_policy"
+  ],
+  [
+   "Which industries do students mostly join?",
+   "placement",
+   "ambiguous"
+  ],
+  [
+   "Who decides my course schedule?",
+   "academics",
+   "programmes"
+  ],
+  [
+   "How are grades awarded?",
+   "academics",
+   "ambiguous"
+  ],
+  [
+   "My daughter has joined the MBA programme and wants to know whether she can leave campus after dinner. What are the rules?",
+   "hostel_policy",
+   "programmes"
+  ],
+  [
+   "My bicycle got stolen from outside the block.",
+   "security",
+   "hostel_policy"
+  ],
+  [
+   "I saw a suspicious person near the girls' hostel.",
+   "security",
+   "hostel_policy"
+  ],
+  [
+   "My internet in the hostel is not working.",
+   "it_support",
+   "programmes"
+  ],
+  [
+   "How can I get to the campus from Sambalpur station?",
+   "transport",
+   "hostel_policy"
+  ]
+ ],
+ "sweep": [
+  {
+   "gate": true,
+   "tau": 0.0,
+   "acc": 0.8345864661654135,
+   "false_answers": 8,
+   "missed_answers": 3,
+   "cost": 27
+  },
+  {
+   "gate": true,
+   "tau": 0.02,
+   "acc": 0.849624060150376,
+   "false_answers": 5,
+   "missed_answers": 3,
+   "cost": 18
+  },
+  {
+   "gate": true,
+   "tau": 0.04,
+   "acc": 0.8571428571428571,
+   "false_answers": 4,
+   "missed_answers": 3,
+   "cost": 15
+  },
+  {
+   "gate": true,
+   "tau": 0.06,
+   "acc": 0.8571428571428571,
+   "false_answers": 4,
+   "missed_answers": 3,
+   "cost": 15
+  },
+  {
+   "gate": true,
+   "tau": 0.08,
+   "acc": 0.8571428571428571,
+   "false_answers": 4,
+   "missed_answers": 3,
+   "cost": 15
+  },
+  {
+   "gate": true,
+   "tau": 0.1,
+   "acc": 0.8571428571428571,
+   "false_answers": 4,
+   "missed_answers": 3,
+   "cost": 15
+  },
+  {
+   "gate": true,
+   "tau": 0.12,
+   "acc": 0.8571428571428571,
+   "false_answers": 4,
+   "missed_answers": 3,
+   "cost": 15
+  },
+  {
+   "gate": true,
+   "tau": 0.14,
+   "acc": 0.8571428571428571,
+   "false_answers": 4,
+   "missed_answers": 3,
+   "cost": 15
+  },
+  {
+   "gate": true,
+   "tau": 0.16,
+   "acc": 0.8571428571428571,
+   "false_answers": 4,
+   "missed_answers": 3,
+   "cost": 15
+  },
+  {
+   "gate": true,
+   "tau": 0.18,
+   "acc": 0.8571428571428571,
+   "false_answers": 4,
+   "missed_answers": 3,
+   "cost": 15
+  },
+  {
+   "gate": true,
+   "tau": 0.2,
+   "acc": 0.849624060150376,
+   "false_answers": 4,
+   "missed_answers": 4,
+   "cost": 16
+  },
+  {
+   "gate": true,
+   "tau": 0.22,
+   "acc": 0.849624060150376,
+   "false_answers": 4,
+   "missed_answers": 4,
+   "cost": 16
+  },
+  {
+   "gate": true,
+   "tau": 0.24,
+   "acc": 0.8421052631578947,
+   "false_answers": 4,
+   "missed_answers": 5,
+   "cost": 17
+  },
+  {
+   "gate": true,
+   "tau": 0.26,
+   "acc": 0.8421052631578947,
+   "false_answers": 4,
+   "missed_answers": 5,
+   "cost": 17
+  },
+  {
+   "gate": true,
+   "tau": 0.28,
+   "acc": 0.8421052631578947,
+   "false_answers": 4,
+   "missed_answers": 5,
+   "cost": 17
+  },
+  {
+   "gate": true,
+   "tau": 0.3,
+   "acc": 0.8345864661654135,
+   "false_answers": 4,
+   "missed_answers": 6,
+   "cost": 18
+  },
+  {
+   "gate": true,
+   "tau": 0.32,
+   "acc": 0.8345864661654135,
+   "false_answers": 4,
+   "missed_answers": 7,
+   "cost": 19
+  },
+  {
+   "gate": true,
+   "tau": 0.34,
+   "acc": 0.8270676691729323,
+   "false_answers": 4,
+   "missed_answers": 10,
+   "cost": 22
+  },
+  {
+   "gate": true,
+   "tau": 0.36,
+   "acc": 0.8120300751879699,
+   "false_answers": 4,
+   "missed_answers": 12,
+   "cost": 24
+  },
+  {
+   "gate": true,
+   "tau": 0.38,
+   "acc": 0.8045112781954887,
+   "false_answers": 4,
+   "missed_answers": 13,
+   "cost": 25
+  },
+  {
+   "gate": true,
+   "tau": 0.4,
+   "acc": 0.7969924812030075,
+   "false_answers": 4,
+   "missed_answers": 15,
+   "cost": 27
+  },
+  {
+   "gate": true,
+   "tau": 0.42,
+   "acc": 0.7969924812030075,
+   "false_answers": 0,
+   "missed_answers": 19,
+   "cost": 19
+  },
+  {
+   "gate": true,
+   "tau": 0.44,
+   "acc": 0.7969924812030075,
+   "false_answers": 0,
+   "missed_answers": 19,
+   "cost": 19
+  },
+  {
+   "gate": true,
+   "tau": 0.46,
+   "acc": 0.7894736842105263,
+   "false_answers": 0,
+   "missed_answers": 20,
+   "cost": 20
+  },
+  {
+   "gate": true,
+   "tau": 0.48,
+   "acc": 0.7669172932330827,
+   "false_answers": 0,
+   "missed_answers": 24,
+   "cost": 24
+  },
+  {
+   "gate": true,
+   "tau": 0.5,
+   "acc": 0.7593984962406015,
+   "false_answers": 0,
+   "missed_answers": 26,
+   "cost": 26
+  },
+  {
+   "gate": true,
+   "tau": 0.52,
+   "acc": 0.7368421052631579,
+   "false_answers": 0,
+   "missed_answers": 30,
+   "cost": 30
+  },
+  {
+   "gate": true,
+   "tau": 0.54,
+   "acc": 0.7368421052631579,
+   "false_answers": 0,
+   "missed_answers": 30,
+   "cost": 30
+  },
+  {
+   "gate": true,
+   "tau": 0.56,
+   "acc": 0.7368421052631579,
+   "false_answers": 0,
+   "missed_answers": 30,
+   "cost": 30
+  },
+  {
+   "gate": true,
+   "tau": 0.58,
+   "acc": 0.7293233082706767,
+   "false_answers": 0,
+   "missed_answers": 31,
+   "cost": 31
+  },
+  {
+   "gate": true,
+   "tau": 0.6,
+   "acc": 0.7293233082706767,
+   "false_answers": 0,
+   "missed_answers": 31,
+   "cost": 31
+  },
+  {
+   "gate": false,
+   "tau": 0.0,
+   "acc": 0.2857142857142857,
+   "false_answers": 85,
+   "missed_answers": 0,
+   "cost": 255
+  },
+  {
+   "gate": false,
+   "tau": 0.02,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.04,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.06,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.08,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.1,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.12,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.14,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.16,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.18,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.2,
+   "acc": 0.44360902255639095,
+   "false_answers": 64,
+   "missed_answers": 0,
+   "cost": 192
+  },
+  {
+   "gate": false,
+   "tau": 0.22,
+   "acc": 0.45112781954887216,
+   "false_answers": 63,
+   "missed_answers": 0,
+   "cost": 189
+  },
+  {
+   "gate": false,
+   "tau": 0.24,
+   "acc": 0.46616541353383456,
+   "false_answers": 61,
+   "missed_answers": 0,
+   "cost": 183
+  },
+  {
+   "gate": false,
+   "tau": 0.26,
+   "acc": 0.48120300751879697,
+   "false_answers": 59,
+   "missed_answers": 0,
+   "cost": 177
+  },
+  {
+   "gate": false,
+   "tau": 0.28,
+   "acc": 0.48120300751879697,
+   "false_answers": 59,
+   "missed_answers": 0,
+   "cost": 177
+  },
+  {
+   "gate": false,
+   "tau": 0.3,
+   "acc": 0.5112781954887218,
+   "false_answers": 54,
+   "missed_answers": 1,
+   "cost": 163
+  },
+  {
+   "gate": false,
+   "tau": 0.32,
+   "acc": 0.6165413533834586,
+   "false_answers": 40,
+   "missed_answers": 2,
+   "cost": 122
+  },
+  {
+   "gate": false,
+   "tau": 0.34,
+   "acc": 0.6766917293233082,
+   "false_answers": 31,
+   "missed_answers": 4,
+   "cost": 97
+  },
+  {
+   "gate": false,
+   "tau": 0.36,
+   "acc": 0.6766917293233082,
+   "false_answers": 29,
+   "missed_answers": 6,
+   "cost": 93
+  },
+  {
+   "gate": false,
+   "tau": 0.38,
+   "acc": 0.6766917293233082,
+   "false_answers": 26,
+   "missed_answers": 9,
+   "cost": 87
+  },
+  {
+   "gate": false,
+   "tau": 0.4,
+   "acc": 0.6992481203007519,
+   "false_answers": 22,
+   "missed_answers": 11,
+   "cost": 77
+  },
+  {
+   "gate": false,
+   "tau": 0.42,
+   "acc": 0.7293233082706767,
+   "false_answers": 14,
+   "missed_answers": 15,
+   "cost": 57
+  },
+  {
+   "gate": false,
+   "tau": 0.44,
+   "acc": 0.7744360902255639,
+   "false_answers": 8,
+   "missed_answers": 15,
+   "cost": 39
+  },
+  {
+   "gate": false,
+   "tau": 0.46,
+   "acc": 0.7969924812030075,
+   "false_answers": 4,
+   "missed_answers": 16,
+   "cost": 28
+  },
+  {
+   "gate": false,
+   "tau": 0.48,
+   "acc": 0.7819548872180451,
+   "false_answers": 3,
+   "missed_answers": 20,
+   "cost": 29
+  },
+  {
+   "gate": false,
+   "tau": 0.5,
+   "acc": 0.7894736842105263,
+   "false_answers": 1,
+   "missed_answers": 22,
+   "cost": 25
+  },
+  {
+   "gate": false,
+   "tau": 0.52,
+   "acc": 0.7593984962406015,
+   "false_answers": 1,
+   "missed_answers": 26,
+   "cost": 29
+  },
+  {
+   "gate": false,
+   "tau": 0.54,
+   "acc": 0.7669172932330827,
+   "false_answers": 0,
+   "missed_answers": 26,
+   "cost": 26
+  },
+  {
+   "gate": false,
+   "tau": 0.56,
+   "acc": 0.7669172932330827,
+   "false_answers": 0,
+   "missed_answers": 26,
+   "cost": 26
+  },
+  {
+   "gate": false,
+   "tau": 0.58,
+   "acc": 0.7518796992481203,
+   "false_answers": 0,
+   "missed_answers": 28,
+   "cost": 28
+  },
+  {
+   "gate": false,
+   "tau": 0.6,
+   "acc": 0.7443609022556391,
+   "false_answers": 0,
+   "missed_answers": 29,
+   "cost": 29
+  }
+ ],
+ "tau": 0.326,
+ "tau_range": [
+  0.326,
+  0.326
+ ],
+ "tau_rule": "10th percentile of top-1 score for correctly-retrieved answerable DEV queries",
+ "tau_dev_n": 28,
+ "test": {
+  "n": 54,
+  "action_acc": 0.8703703703703703,
+  "hallucinated_answers": 0,
+  "n_should_not_answer": 41,
+  "hallucination_rate": 0.0,
+  "abstention_recall": 1.0,
+  "missed_answers": 6,
+  "n_answerable": 13,
+  "answer_correct_chunk": 0.5384615384615384,
+  "escalation_recall": 0.9714285714285714,
+  "escalation_unit_acc": 0.8823529411764706,
+  "labels": [
+   "ANSWER",
+   "ANSWER",
+   "ANSWER",
+   "ANSWER",
+   "ANSWER",
+   "ANSWER",
+   "ANSWER",
+   "ANSWER",
+   "ANSWER",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ANSWER",
+   "ANSWER",
+   "ANSWER",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ANSWER",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "DECLINE",
+   "DECLINE",
+   "DECLINE",
+   "CLARIFY",
+   "CLARIFY",
+   "CLARIFY"
+  ],
+  "pred": [
+   "ESCALATE",
+   "ANSWER",
+   "ANSWER",
+   "ESCALATE",
+   "ANSWER",
+   "ANSWER",
+   "ESCALATE",
+   "ANSWER",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ANSWER",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "CLARIFY",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ANSWER",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "ESCALATE",
+   "DECLINE",
+   "DECLINE",
+   "DECLINE",
+   "CLARIFY",
+   "CLARIFY",
+   "CLARIFY"
+  ],
+  "escalation_precision": 0.85
+ },
+ "groundedness": {
+  "answered": 7,
+  "grounded": 7
+ },
+ "action_cm": [
+  [
+   7,
+   6,
+   0,
+   0
+  ],
+  [
+   0,
+   34,
+   1,
+   0
+  ],
+  [
+   0,
+   0,
+   3,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   3
+  ]
+ ],
+ "failures": [
+  {
+   "q": "Which exam scores are accepted for MBA entry?",
+   "intent": "admission",
+   "exp": "ANSWER",
+   "pred": "ESCALATE",
+   "pred_intent": "admission",
+   "chunk": null,
+   "exp_chunk": "E01",
+   "score": 0.325
+  },
+  {
+   "q": "Which courses can I study here besides the MBA?",
+   "intent": "programmes",
+   "exp": "ANSWER",
+   "pred": "ESCALATE",
+   "pred_intent": "programmes",
+   "chunk": null,
+   "exp_chunk": "P00",
+   "score": 0.314
+  },
+  {
+   "q": "What does the Executive MBA cost in total?",
+   "intent": "fees_finance",
+   "exp": "ANSWER",
+   "pred": "ESCALATE",
+   "pred_intent": "fees_finance",
+   "chunk": null,
+   "exp_chunk": "F03",
+   "score": 0.317
+  },
+  {
+   "q": "Is the money for the room and meals extra?",
+   "intent": "fees_finance",
+   "exp": "ANSWER",
+   "pred": "ESCALATE",
+   "pred_intent": "admission",
+   "chunk": null,
+   "exp_chunk": "F04",
+   "score": 0.023
+  },
+  {
+   "q": "Which firms hire from the campus?",
+   "intent": "placement",
+   "exp": "ANSWER",
+   "pred": "ESCALATE",
+   "pred_intent": "security",
+   "chunk": null,
+   "exp_chunk": "PL02",
+   "score": 0.0
+  },
+  {
+   "q": "Which industries do students mostly join?",
+   "intent": "placement",
+   "exp": "ANSWER",
+   "pred": "ESCALATE",
+   "pred_intent": "hostel_policy",
+   "chunk": null,
+   "exp_chunk": "PL03",
+   "score": 0.0
+  },
+  {
+   "q": "My daughter has joined the MBA programme and wants to know whether she can leave campus after dinner. What are the rules?",
+   "intent": "hostel_policy",
+   "exp": "ESCALATE",
+   "pred": "CLARIFY",
+   "pred_intent": "ambiguous",
+   "chunk": null,
+   "exp_chunk": null,
+   "score": null
+  }
+ ],
+ "ablation": {
+  "Full system (intent filter + threshold)": {
+   "action_acc": 0.8703703703703703,
+   "hallucinated_answers": 0,
+   "hallucination_rate": 0.0,
+   "missed_answers": 6,
+   "answer_correct_chunk": 0.5384615384615384
+  },
+  "No intent filter (threshold only)": {
+   "action_acc": 0.6851851851851852,
+   "hallucinated_answers": 14,
+   "hallucination_rate": 0.34146341463414637,
+   "missed_answers": 2,
+   "answer_correct_chunk": 0.7692307692307693
+  },
+  "Intent-filtered retrieval only (tau=0)": {
+   "action_acc": 0.9444444444444444,
+   "hallucinated_answers": 0,
+   "hallucination_rate": 0.0,
+   "missed_answers": 2,
+   "answer_correct_chunk": 0.7692307692307693
+  },
+  "Naive RAG (no filter, no threshold)": {
+   "action_acc": 0.42592592592592593,
+   "hallucinated_answers": 30,
+   "hallucination_rate": 0.7317073170731707,
+   "missed_answers": 0,
+   "answer_correct_chunk": 0.9230769230769231
+  },
+  "Full pipeline with rule-based intent": {
+   "action_acc": 0.8333333333333334,
+   "hallucinated_answers": 1,
+   "hallucination_rate": 0.024390243902439025,
+   "missed_answers": 6,
+   "answer_correct_chunk": 0.5384615384615384
+  }
+ },
+ "retrieval": {
+  "dev": {
+   "n": 31,
+   "P@1": 0.8064516129032258,
+   "P@3": 0.33333333333333337,
+   "R@3": 1.0,
+   "MRR": 0.8924731182795698,
+   "retrieval_acc(top1)": 0.8064516129032258
+  },
+  "test": {
+   "n": 13,
+   "P@1": 0.9230769230769231,
+   "P@3": 0.3333333333333333,
+   "R@3": 1.0,
+   "MRR": 0.9615384615384616,
+   "retrieval_acc(top1)": 0.9230769230769231
+  }
+ },
+ "generation": {
+  "groundedness": 1.0,
+  "citation_present": 1.0,
+  "relevance(correct chunk | answered)": 1.0
+ },
+ "multiturn": [
+  {
+   "title": "Admission + programme (entity carry-over)",
+   "with": [
+    {
+     "query": "Tell me about the Executive MBA",
+     "rewritten": null,
+     "intent": "programmes",
+     "conf": 0.802,
+     "action": "ANSWER",
+     "chunk": "P04",
+     "score": 0.577,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "The Executive MBA is a 2-year executive programme for working professionals."
+    },
+    {
+     "query": "What about the fees?",
+     "rewritten": "What about the fees? executive MBA",
+     "intent": "fees_finance",
+     "conf": 0.329,
+     "action": "ANSWER",
+     "chunk": "F03",
+     "score": 0.402,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "Executive MBA (2026-28) fee is Rs 12.20 lakh, plus a Rs 20,000 refundable caution deposit and a Rs 10,000 alumni fee. (Please confirm on the official IIM Sambalpur website.)"
+    },
+    {
+     "query": "And who is eligible?",
+     "rewritten": "And who is eligible? executive MBA",
+     "intent": "admission",
+     "conf": 0.36,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.307,
+     "unit": "Admissions Office",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Admissions Office. Contact: admissionoffice@iimsambalpur.ac.in."
+    }
+   ],
+   "without": [
+    {
+     "query": "Tell me about the Executive MBA",
+     "rewritten": null,
+     "intent": "programmes",
+     "conf": 0.802,
+     "action": "ANSWER",
+     "chunk": "P04",
+     "score": 0.577,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "The Executive MBA is a 2-year executive programme for working professionals."
+    },
+    {
+     "query": "What about the fees?",
+     "rewritten": null,
+     "intent": "fees_finance",
+     "conf": 0.329,
+     "action": "ANSWER",
+     "chunk": "F02",
+     "score": 0.385,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "MBA in Business Analytics (2025-27) fee is about Rs 16 to 18 lakh. (Please confirm on the official IIM Sambalpur website.)"
+    },
+    {
+     "query": "And who is eligible?",
+     "rewritten": null,
+     "intent": "admission",
+     "conf": 0.36,
+     "action": "ANSWER",
+     "chunk": "E01",
+     "score": 0.334,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "MBA and MBA-BA 2026-28 eligibility: a bachelor's degree in any discipline with at least 50% marks or equivalent CGPA. Final-year students are eligible if they complete the degree before joining. A valid CAT 2025 score is required. (Please confirm on the official IIM Sambalpur website.)"
+    }
+   ]
+  },
+  {
+   "title": "Placement drill-down",
+   "with": [
+    {
+     "query": "How was the last placement season?",
+     "rewritten": null,
+     "intent": "placement",
+     "conf": 0.399,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.32,
+     "unit": "Placement Office",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Placement Office. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    },
+    {
+     "query": "Which companies came?",
+     "rewritten": null,
+     "intent": "placement",
+     "conf": 0.727,
+     "action": "ANSWER",
+     "chunk": "PL02",
+     "score": 0.348,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "Key recruiters include Accenture, Axis Bank, Deloitte USI, Gartner, HDFC Bank, ICICI Bank, Infosys Consulting, NSE, Vedanta, Adani Group and EY. (Please confirm on the official IIM Sambalpur website.)"
+    },
+    {
+     "query": "And which sectors?",
+     "rewritten": null,
+     "intent": "placement",
+     "conf": 0.654,
+     "action": "ANSWER",
+     "chunk": "PL03",
+     "score": 0.507,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "Top recruiting sectors: BFSI/NBFC, IT/Analytics, Consulting, General Management, Marketing and Sales, Operations and Logistics. (Please confirm on the official IIM Sambalpur website.)"
+    }
+   ],
+   "without": [
+    {
+     "query": "How was the last placement season?",
+     "rewritten": null,
+     "intent": "placement",
+     "conf": 0.399,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.32,
+     "unit": "Placement Office",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Placement Office. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    },
+    {
+     "query": "Which companies came?",
+     "rewritten": null,
+     "intent": "placement",
+     "conf": 0.727,
+     "action": "ANSWER",
+     "chunk": "PL02",
+     "score": 0.348,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "Key recruiters include Accenture, Axis Bank, Deloitte USI, Gartner, HDFC Bank, ICICI Bank, Infosys Consulting, NSE, Vedanta, Adani Group and EY. (Please confirm on the official IIM Sambalpur website.)"
+    },
+    {
+     "query": "And which sectors?",
+     "rewritten": null,
+     "intent": "placement",
+     "conf": 0.654,
+     "action": "ANSWER",
+     "chunk": "PL03",
+     "score": 0.507,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "Top recruiting sectors: BFSI/NBFC, IT/Analytics, Consulting, General Management, Marketing and Sales, Operations and Logistics. (Please confirm on the official IIM Sambalpur website.)"
+    }
+   ]
+  },
+  {
+   "title": "Hostel (context + escalation)",
+   "with": [
+    {
+     "query": "What are the hostel facilities?",
+     "rewritten": null,
+     "intent": "hostel_policy",
+     "conf": 0.928,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    },
+    {
+     "query": "Can my parents visit me?",
+     "rewritten": null,
+     "intent": "hostel_policy",
+     "conf": 0.534,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    },
+    {
+     "query": "What time must I be back in the evening?",
+     "rewritten": null,
+     "intent": "hostel_policy",
+     "conf": 0.139,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    }
+   ],
+   "without": [
+    {
+     "query": "What are the hostel facilities?",
+     "rewritten": null,
+     "intent": "hostel_policy",
+     "conf": 0.928,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    },
+    {
+     "query": "Can my parents visit me?",
+     "rewritten": null,
+     "intent": "hostel_policy",
+     "conf": 0.534,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    },
+    {
+     "query": "What time must I be back in the evening?",
+     "rewritten": null,
+     "intent": "hostel_policy",
+     "conf": 0.139,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    }
+   ]
+  },
+  {
+   "title": "Maintenance then handoff",
+   "with": [
+    {
+     "query": "My room AC is not working.",
+     "rewritten": null,
+     "intent": "hostel_maintenance",
+     "conf": 0.798,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration / Maintenance",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration / Maintenance. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    },
+    {
+     "query": "Who do I contact for this?",
+     "rewritten": "[intent inherited: hostel_maintenance]",
+     "intent": "hostel_maintenance",
+     "conf": 0.88,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration / Maintenance",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration / Maintenance. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    }
+   ],
+   "without": [
+    {
+     "query": "My room AC is not working.",
+     "rewritten": null,
+     "intent": "hostel_maintenance",
+     "conf": 0.798,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Hostel Administration / Maintenance",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Hostel Administration / Maintenance. I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    },
+    {
+     "query": "Who do I contact for this?",
+     "rewritten": null,
+     "intent": "human_request",
+     "conf": 0.88,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": 0.0,
+     "unit": "Student Affairs Office (general routing)",
+     "severity": "NORMAL",
+     "answer": "I could not find a verified answer in the available information. This should be referred to Student Affairs Office (general routing). I do not have a verified contact number or email for this office yet; please use the official Contact page of IIM Sambalpur."
+    }
+   ]
+  },
+  {
+   "title": "Medical urgency mid-conversation",
+   "with": [
+    {
+     "query": "What is the MBA fee?",
+     "rewritten": null,
+     "intent": "fees_finance",
+     "conf": 0.509,
+     "action": "ANSWER",
+     "chunk": "F01",
+     "score": 0.445,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "MBA (2025-27) course fee is about Rs 14.68 to 14.83 lakh. This is the course fee only and excludes hostel and mess charges. (Please confirm on the official IIM Sambalpur website.)"
+    },
+    {
+     "query": "Actually my son has fainted in his room, please help!",
+     "rewritten": null,
+     "intent": "medical_emergency",
+     "conf": 0.666,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": null,
+     "unit": "Medical Centre",
+     "severity": "HIGH",
+     "answer": "This sounds urgent. Please call 112 (national emergency number) right now and contact the campus Medical Centre / security. I am passing this to a human immediately. Contact: Call 112 (national emergency number) now. The campus Medical Centre number is not yet verified - use the official Contact page of IIM Sambalpur."
+    }
+   ],
+   "without": [
+    {
+     "query": "What is the MBA fee?",
+     "rewritten": null,
+     "intent": "fees_finance",
+     "conf": 0.509,
+     "action": "ANSWER",
+     "chunk": "F01",
+     "score": 0.445,
+     "unit": null,
+     "severity": "NORMAL",
+     "answer": "MBA (2025-27) course fee is about Rs 14.68 to 14.83 lakh. This is the course fee only and excludes hostel and mess charges. (Please confirm on the official IIM Sambalpur website.)"
+    },
+    {
+     "query": "Actually my son has fainted in his room, please help!",
+     "rewritten": null,
+     "intent": "medical_emergency",
+     "conf": 0.666,
+     "action": "ESCALATE",
+     "chunk": null,
+     "score": null,
+     "unit": "Medical Centre",
+     "severity": "HIGH",
+     "answer": "This sounds urgent. Please call 112 (national emergency number) right now and contact the campus Medical Centre / security. I am passing this to a human immediately. Contact: Call 112 (national emergency number) now. The campus Medical Centre number is not yet verified - use the official Contact page of IIM Sambalpur."
+    }
+   ]
+  }
+ ],
+ "sizes": {
+  "kb_chunks": 27,
+  "dev": 133,
+  "test": 54
+ }
+}
