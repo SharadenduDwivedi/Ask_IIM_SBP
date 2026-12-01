@@ -237,11 +237,11 @@ def chat(payload: ChatRequest):
         # explicitly acknowledges a gap; otherwise return the safe retrieval fallback.
         explanation = answer_text if re.search(r"could not find|not in the (?:provided|approved) sources|insufficient information|cannot determine", answer_text, re.I) else 'I could not verify a complete answer from the approved documents.'
         return unresolved(context, explanation, sources, directory, emergency=emergency, question=question)
-    except Exception:
+    except Exception as exc:
         logger.exception('Chat answer request failed')
         if emergency:
             return unresolved({'intent':'emergency'}, 'I cannot retrieve an approved answer right now.', [], emergency=True, question=question)
-        raise HTTPException(502, 'The answer service is temporarily unavailable. Please try again.')
+        raise HTTPException(502, f'The answer service is temporarily unavailable ({type(exc).__name__}: {str(exc)[:180]}).')
 
 
 def unresolved(context, explanation, sources, directory=None, emergency=False, question=''):
