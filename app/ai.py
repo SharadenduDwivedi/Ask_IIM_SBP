@@ -120,7 +120,7 @@ def chat_text(messages):
             logger.warning('Model %s failed (%s); rotating to next model.', model_name, exc)
             _kv_set_index((idx + attempt + 1) % total)
 
-    raise RuntimeError(f'All {total} models in OPENROUTER_MODELS failed: {last_error}') from last_error
+    raise RuntimeError(f'All {total} models failed: {last_error}') from last_error
 
 
 def chat_json(messages):
