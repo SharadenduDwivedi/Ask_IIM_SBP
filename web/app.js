@@ -145,6 +145,31 @@ input.addEventListener('input', () => { updateComposer(); input.style.height = '
 input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); ask(input.value); } });
 send.addEventListener('click', () => ask(input.value));
 $('#newChat').addEventListener('click', newChat);
+async function checkAuth() {
+  try {
+    const res = await fetch('/api/auth/me');
+    const data = await res.json();
+    if (data.auth_required && !data.authenticated) $('#authGate').hidden = false;
+  } catch {}
+}
+$('#authForm')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const err = $('#authError'); err.hidden = true;
+  try {
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username: $('#authUser').value.trim(), password: $('#authPass').value})
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Invalid username or password.');
+    $('#authGate').hidden = true;
+  } catch (ex) {
+    err.textContent = ex.message;
+    err.hidden = false;
+  }
+});
+checkAuth();
 $('#menu').addEventListener('click', () => { $('#sidebar').classList.toggle('open'); $('#overlay').classList.toggle('show'); });
 const overlay = node('div', 'mobile-overlay'); overlay.id = 'overlay'; document.body.append(overlay); overlay.addEventListener('click', closeSidebar);
 if (state.activeId) openChat(state.activeId); else newChat();

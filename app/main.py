@@ -1,3 +1,5 @@
+import hashlib
+import hmac
 import json
 import logging
 import math
@@ -7,7 +9,7 @@ import sqlite3
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
@@ -46,6 +48,60 @@ class Message(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     history: list[Message] = Field(default_factory=list, max_length=12)
+
+
+class LoginRequest(BaseModel):
+    username: str = Field(min_length=1, max_length=128)
+    password: str = Field(min_length=1, max_length=256)
+
+
+def _auth_config():
+    user = os.getenv('AUTH_USERNAME', '').strip()
+    pwd = os.getenv('AUTH_PASSWORD', '').strip()
+    return user, pwd
+
+
+def _session_token(user, pwd):
+    secret = (os.getenv('AUTH_SECRET') or f'{user}:{pwd}').encode('utf-8')
+    return hmac.new(secret, user.encode('utf-8'), hashlib.sha256).hexdigest()
+
+
+def _is_authenticated(request: Request):
+    user, pwd = _auth_config()
+    if not user or not pwd:
+        return True
+    token = request.cookies.get('sbp_session', '')
+    return bool(token and hmac.compare_digest(token, _session_token(user, pwd)))
+
+
+@app.get('/api/auth/me')
+def auth_me(request: Request):
+    user, pwd = _auth_config()
+    required = bool(user and pwd)
+    return {'auth_required': required, 'authenticated': _is_authenticated(request)}
+
+
+@app.post('/api/login')
+def login(payload: LoginRequest, response: Response):
+    user, pwd = _auth_config()
+    if not user or not pwd:
+        return {'ok': True}
+    if not (hmac.compare_digest(payload.username, user) and hmac.compare_digest(payload.password, pwd)):
+        raise HTTPException(401, 'Invalid username or password.')
+    response.set_cookie(
+        key='sbp_session',
+        value=_session_token(user, pwd),
+        httponly=True,
+        samesite='lax',
+        max_age=60 * 60 * 24 * 7,
+    )
+    return {'ok': True}
+
+
+@app.post('/api/logout')
+def logout(response: Response):
+    response.delete_cookie('sbp_session')
+    return {'ok': True}
 
 
 def cosine(a, b):
@@ -177,7 +233,9 @@ def status():
 
 
 @app.post('/api/chat')
-def chat(payload: ChatRequest):
+def chat(payload: ChatRequest, request: Request):
+    if not _is_authenticated(request):
+        raise HTTPException(401, 'Please sign in to use Sambalpur Assist.')
     question = payload.message.strip()
     history = [m for m in payload.history if m.role in ('user', 'assistant')][-6:]
     emergency_intent = detect_emergency(question, payload.history)
@@ -268,7 +326,9 @@ def unresolved(context, explanation, sources, directory=None, emergency=False, q
 
 
 @app.get('/api/source/{source_id}')
-def source(source_id: int):
+def source(source_id: int, request: Request):
+    if not _is_authenticated(request):
+        raise HTTPException(401)
     if not DB.exists():
         raise HTTPException(404)
     with sqlite3.connect(f'file:{DB}?mode=ro', uri=True) as db:
