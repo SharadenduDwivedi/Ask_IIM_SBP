@@ -164,10 +164,11 @@ def status():
     count = 0
     fresh = False
     if DB.exists():
-        with sqlite3.connect(DB) as db:
+        with sqlite3.connect(f'file:{DB}?mode=ro', uri=True) as db:
             count = db.execute('SELECT COUNT(*) FROM chunks').fetchone()[0]
             row = db.execute('SELECT value FROM metadata WHERE key="fingerprint"').fetchone()
-            fresh = bool(row and row[0] == current_fingerprint())
+            has_pdfs = any(APPROVED.glob('*.pdf'))
+            fresh = bool(row and row[0] == current_fingerprint()) if has_pdfs else bool(count)
     return {'ready': bool(count and fresh and os.getenv('OPENROUTER_API_KEY')), 'passages': count if fresh else 0, 'needs_reindex': bool(count and not fresh), 'contacts': len(contacts())}
 
 
@@ -266,7 +267,7 @@ def unresolved(context, explanation, sources, directory=None, emergency=False, q
 def source(source_id: int):
     if not DB.exists():
         raise HTTPException(404)
-    with sqlite3.connect(DB) as db:
+    with sqlite3.connect(f'file:{DB}?mode=ro', uri=True) as db:
         row = db.execute('SELECT document FROM chunks WHERE id=?', (source_id,)).fetchone()
     if not row:
         raise HTTPException(404)
