@@ -125,6 +125,7 @@ async function ask(text) {
   chat.messages.push({role:'user', content:text}); chat.updated = Date.now(); save(); listChats(); $('#activeTitle').textContent = chat.title;
   renderUser(text);
   const content = showTyping(assistantFrame()); bottom();
+  const slowTimer = setTimeout(() => { if (content.isConnected) content.textContent = 'This is taking a bit longer, please wait...'; }, 3500);
   try {
     const response = await fetch('/api/chat', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({message:text, history})});
     const data = await response.json();
@@ -136,6 +137,7 @@ async function ask(text) {
     chat.messages.push({role:'assistant', content:message});
     if (state.activeId === chat.id) { if (content.isConnected) content.replaceChildren(node('p', 'error', message)); else openChat(chat.id); }
   } finally {
+    clearTimeout(slowTimer);
     pending.delete(chat.id); chat.updated = Date.now(); save(); listChats(); updateComposer(); bottom();
   }
 }

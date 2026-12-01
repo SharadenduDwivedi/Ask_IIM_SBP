@@ -1,7 +1,9 @@
-"""OpenRouter chat and local PDF embeddings."""
+"""OpenRouter chat with Vercel KV model rotation and optional local PDF embeddings."""
 import json
+import logging
 import os
 import re
+import urllib.request
 from functools import lru_cache
 
 try:
@@ -9,6 +11,50 @@ try:
 except ImportError:
     TextEmbedding = None
 from openai import OpenAI
+
+logger = logging.getLogger(__name__)
+_LOCAL_MODEL_INDEX = 0
+_KV_KEY = 'openrouter:model_index'
+
+
+def _model_queue():
+    raw = os.getenv('OPENROUTER_MODELS', '').strip()
+    if raw:
+        models = [m.strip() for m in raw.split(',') if m.strip()]
+        if models:
+            return models
+    return [os.getenv('OPENROUTER_MODEL', 'openrouter/free').strip() or 'openrouter/free']
+
+
+def _kv_get_index(total):
+    url = os.getenv('KV_REST_API_URL', '').rstrip('/')
+    token = os.getenv('KV_REST_API_TOKEN', '')
+    if not url or not token:
+        return _LOCAL_MODEL_INDEX % total
+    try:
+        req = urllib.request.Request(f'{url}/get/{_KV_KEY}', headers={'Authorization': f'Bearer {token}'})
+        with urllib.request.urlopen(req, timeout=2) as resp:
+            data = json.loads(resp.read().decode('utf-8'))
+            val = data.get('result')
+            if val is not None:
+                return int(val) % total
+    except Exception as exc:
+        logger.debug('Vercel KV read failed, using local index: %s', exc)
+    return _LOCAL_MODEL_INDEX % total
+
+
+def _kv_set_index(idx):
+    global _LOCAL_MODEL_INDEX
+    _LOCAL_MODEL_INDEX = idx
+    url = os.getenv('KV_REST_API_URL', '').rstrip('/')
+    token = os.getenv('KV_REST_API_TOKEN', '')
+    if not url or not token:
+        return
+    try:
+        req = urllib.request.Request(f'{url}/set/{_KV_KEY}/{idx}', method='POST', headers={'Authorization': f'Bearer {token}'})
+        urllib.request.urlopen(req, timeout=2).close()
+    except Exception as exc:
+        logger.debug('Vercel KV write failed: %s', exc)
 
 
 @lru_cache(maxsize=2)
@@ -30,16 +76,35 @@ def chat_text(messages):
     key = os.getenv('OPENROUTER_API_KEY')
     if not key:
         raise RuntimeError('Set OPENROUTER_API_KEY in .env to enable chat.')
-    client = OpenAI(api_key=key, base_url='https://openrouter.ai/api/v1', timeout=90)
-    response = client.chat.completions.create(
-        model=os.getenv('OPENROUTER_MODEL', 'openrouter/free'),
-        messages=messages,
-        temperature=0,
-    )
-    content = response.choices[0].message.content or ''
-    if isinstance(content, list):
-        content = '\n'.join(part.get('text', '') for part in content if isinstance(part, dict))
-    return content.strip()
+    models = _model_queue()
+    total = len(models)
+    idx = _kv_get_index(total)
+    client = OpenAI(api_key=key, base_url='https://openrouter.ai/api/v1', timeout=45)
+
+    last_error = None
+    for attempt in range(total):
+        model_name = models[(idx + attempt) % total]
+        try:
+            response = client.chat.completions.create(
+                model=model_name,
+                messages=messages,
+                temperature=0,
+            )
+            content = response.choices[0].message.content or ''
+            if isinstance(content, list):
+                content = '\n'.join(part.get('text', '') for part in content if isinstance(part, dict))
+            text = content.strip()
+            if not text:
+                raise RuntimeError(f'Empty response from {model_name}')
+            if attempt > 0:
+                _kv_set_index((idx + attempt) % total)
+            return text
+        except Exception as exc:
+            last_error = exc
+            logger.warning('Model %s failed (%s); rotating to next model.', model_name, exc)
+            _kv_set_index((idx + attempt + 1) % total)
+
+    raise RuntimeError(f'All {total} models in OPENROUTER_MODELS failed.') from last_error
 
 
 def chat_json(messages):
