@@ -74,6 +74,19 @@ function assistantFrame() {
   const content = node('div', 'assistant-content'); row.append(content); messageList().append(row); bottom(); return content;
 }
 function showTyping(content) { const indicator = node('div', 'typing'); for (let i=0; i<3; i++) indicator.append(node('i')); content.append(indicator); return content; }
+function cleanMath(text) {
+  if (!text) return '';
+  const map = {
+    '\\\\ge(?:q)?': '≥', '\\\\le(?:q)?': '≤', '\\\\neq': '≠', '\\\\approx': '≈',
+    '\\\\times': '×', '\\\\div': '÷', '\\\\pm': '±', '\\\\rightarrow': '→', '\\\\to': '→',
+    '\\\\%': '%', '\\\\cdot': '·'
+  };
+  let out = text;
+  for (const [pat, sym] of Object.entries(map)) {
+    out = out.replace(new RegExp(`\\$?${pat}\\$?`, 'g'), sym);
+  }
+  return out.replace(/\$([^$]{1,40})\$/g, '$1');
+}
 function renderAnswer(content, data) {
   content.replaceChildren();
   if (data.escalation?.urgent) {
@@ -82,7 +95,8 @@ function renderAnswer(content, data) {
     alert.append(node('strong', '', 'EMERGENCY · CALL NOW'), node('p', '', data.answer || 'Call local emergency services immediately.'));
     content.append(alert);
   } else {
-    content.append(node('p', '', data.answer || 'I could not complete that answer.'));
+    const cleanText = cleanMath(data.answer || 'I could not complete that answer.');
+    content.append(node('p', '', cleanText));
     if (window.speechSynthesis && data.answer) {
       const actions = node('div', 'answer-actions');
       const tts = node('button', 'tts-btn', '🔊 Listen');
