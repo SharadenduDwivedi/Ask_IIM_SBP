@@ -14,7 +14,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from .ai import chat_json, chat_text, embed_many, has_api_key
+from .ai import _kv_creds, chat_json, chat_text, embed_many, has_api_key
 from .ingest import APPROVED, DB, ROOT, current_fingerprint
 
 load_dotenv(ROOT / '.env')
@@ -102,6 +102,45 @@ def login(payload: LoginRequest, response: Response):
 def logout(response: Response):
     response.delete_cookie('sbp_session')
     return {'ok': True}
+
+
+_LOCAL_FEEDBACK = {'up': 0, 'down': 0}
+
+
+class FeedbackRequest(BaseModel):
+    vote: str = Field(pattern='^(up|down)$')
+
+
+@app.post('/api/feedback')
+def feedback(payload: FeedbackRequest):
+    _LOCAL_FEEDBACK[payload.vote] += 1
+    url, token = _kv_creds()
+    if url and token:
+        import urllib.request
+        try:
+            req = urllib.request.Request(f'{url}/incr/feedback:{payload.vote}', method='POST', headers={'Authorization': f'Bearer {token}'})
+            urllib.request.urlopen(req, timeout=2).close()
+        except Exception:
+            pass
+    return {'ok': True}
+
+
+@app.get('/api/feedback/stats')
+def feedback_stats():
+    url, token = _kv_creds()
+    if url and token:
+        import urllib.request
+        counts = {}
+        for k in ('up', 'down'):
+            try:
+                req = urllib.request.Request(f'{url}/get/feedback:{k}', headers={'Authorization': f'Bearer {token}'})
+                with urllib.request.urlopen(req, timeout=2) as resp:
+                    val = json.loads(resp.read().decode('utf-8')).get('result')
+                    counts[k] = int(val) if val is not None else 0
+            except Exception:
+                counts[k] = _LOCAL_FEEDBACK[k]
+        return counts
+    return dict(_LOCAL_FEEDBACK)
 
 
 def cosine(a, b):

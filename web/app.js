@@ -84,6 +84,7 @@ function renderAnswer(content, data) {
   } else {
     content.append(node('p', '', data.answer || 'I could not complete that answer.'));
     if (window.speechSynthesis && data.answer) {
+      const actions = node('div', 'answer-actions');
       const tts = node('button', 'tts-btn', '🔊 Listen');
       tts.type = 'button';
       tts.addEventListener('click', () => {
@@ -99,7 +100,18 @@ function renderAnswer(content, data) {
         tts.textContent = '⏹ Stop';
         window.speechSynthesis.speak(u);
       });
-      content.append(tts);
+      actions.append(tts);
+      for (const [vote, label] of [['up', '👍'], ['down', '👎']]) {
+        const fb = node('button', 'tts-btn fb-btn', label);
+        fb.type = 'button';
+        fb.addEventListener('click', () => {
+          actions.querySelectorAll('.fb-btn').forEach(b => { b.disabled = true; b.classList.remove('active'); });
+          fb.classList.add('active');
+          fetch('/api/feedback', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({vote})}).catch(() => {});
+        });
+        actions.append(fb);
+      }
+      content.append(actions);
     }
   }
   if (data.sources?.length) {
@@ -243,3 +255,21 @@ $('#menu').addEventListener('click', () => { $('#sidebar').classList.toggle('ope
 const overlay = node('div', 'mobile-overlay'); overlay.id = 'overlay'; document.body.append(overlay); overlay.addEventListener('click', closeSidebar);
 if (state.activeId) openChat(state.activeId); else newChat();
 fetch('/api/status').then(r => r.json()).then(s => { $('#sidebarStatus').textContent = s.passages ? `${s.passages} approved passages indexed` : 'Awaiting approved documents'; if (s.ready) $('.status-dot').classList.add('ready'); }).catch(() => { $('#sidebarStatus').textContent = 'Service unavailable'; });
+
+const chatSearch = $('#chatSearch');
+if (chatSearch) {
+  chatSearch.addEventListener('input', () => {
+    const q = chatSearch.value.trim().toLowerCase();
+    for (const item of $('#chatList').children) {
+      item.style.display = !q || item.textContent.toLowerCase().includes(q) ? '' : 'none';
+    }
+  });
+}
+const themeBtn = $('#themeToggle');
+function applyTheme(dark) {
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  if (themeBtn) themeBtn.textContent = dark ? '☀️' : '🌙';
+  localStorage.setItem('sbp_theme', dark ? 'dark' : 'light');
+}
+applyTheme(localStorage.getItem('sbp_theme') === 'dark');
+themeBtn?.addEventListener('click', () => applyTheme(document.documentElement.dataset.theme !== 'dark'));
