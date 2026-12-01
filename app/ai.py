@@ -26,9 +26,14 @@ def _model_queue():
     return [os.getenv('OPENROUTER_MODEL', 'openrouter/free').strip() or 'openrouter/free']
 
 
+def _kv_creds():
+    url = (os.getenv('KV_REST_API_URL') or os.getenv('UPSTASH_REDIS_REST_URL') or '').rstrip('/')
+    token = os.getenv('KV_REST_API_TOKEN') or os.getenv('UPSTASH_REDIS_REST_TOKEN') or ''
+    return url, token
+
+
 def _kv_get_index(total):
-    url = os.getenv('KV_REST_API_URL', '').rstrip('/')
-    token = os.getenv('KV_REST_API_TOKEN', '')
+    url, token = _kv_creds()
     if not url or not token:
         return _LOCAL_MODEL_INDEX % total
     try:
@@ -46,8 +51,7 @@ def _kv_get_index(total):
 def _kv_set_index(idx):
     global _LOCAL_MODEL_INDEX
     _LOCAL_MODEL_INDEX = idx
-    url = os.getenv('KV_REST_API_URL', '').rstrip('/')
-    token = os.getenv('KV_REST_API_TOKEN', '')
+    url, token = _kv_creds()
     if not url or not token:
         return
     try:
