@@ -83,7 +83,7 @@ def chat_text(messages):
     models = _model_queue()
     total = len(models)
     idx = _kv_get_index(total)
-    client = OpenAI(api_key=key, base_url='https://openrouter.ai/api/v1', timeout=45)
+    client = OpenAI(api_key=key, base_url='https://openrouter.ai/api/v1', timeout=8)
 
     last_error = None
     for attempt in range(total):
