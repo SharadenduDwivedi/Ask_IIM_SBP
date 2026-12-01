@@ -150,6 +150,7 @@ async function checkAuth() {
     const res = await fetch('/api/auth/me');
     const data = await res.json();
     if (data.auth_required && !data.authenticated) $('#authGate').hidden = false;
+    if (data.auth_required && data.authenticated) $('#signOut').hidden = false;
   } catch {}
 }
 $('#authForm')?.addEventListener('submit', async e => {
@@ -164,11 +165,37 @@ $('#authForm')?.addEventListener('submit', async e => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.detail || 'Invalid username or password.');
     $('#authGate').hidden = true;
+    $('#signOut').hidden = false;
   } catch (ex) {
     err.textContent = ex.message;
     err.hidden = false;
   }
 });
+$('#signOut')?.addEventListener('click', async () => {
+  await fetch('/api/logout', {method: 'POST'});
+  $('#signOut').hidden = true;
+  $('#authGate').hidden = false;
+});
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRec) {
+  const mic = $('#mic');
+  mic.hidden = false;
+  let rec = null;
+  mic.addEventListener('click', () => {
+    if (rec) { rec.stop(); return; }
+    rec = new SpeechRec();
+    rec.lang = 'en-IN';
+    rec.interimResults = false;
+    mic.classList.add('recording');
+    rec.onresult = e => {
+      const t = e.results[0]?.[0]?.transcript || '';
+      if (t) { input.value = (input.value ? input.value + ' ' : '') + t; updateComposer(); }
+    };
+    rec.onend = () => { mic.classList.remove('recording'); rec = null; };
+    rec.onerror = () => { mic.classList.remove('recording'); rec = null; };
+    rec.start();
+  });
+}
 checkAuth();
 $('#menu').addEventListener('click', () => { $('#sidebar').classList.toggle('open'); $('#overlay').classList.toggle('show'); });
 const overlay = node('div', 'mobile-overlay'); overlay.id = 'overlay'; document.body.append(overlay); overlay.addEventListener('click', closeSidebar);

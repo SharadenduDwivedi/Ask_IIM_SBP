@@ -11,3 +11,10 @@
 .auth-card button{margin-top:4px;padding:12px;border:0;border-radius:10px;background:#125f49;color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 .auth-card button:hover{background:#0d4938}
 .auth-error{font-size:13px;color:#a43a28;background:#fff5f2;border:1px solid #e4aea2;padding:8px 12px;border-radius:8px}
+
+.composer-actions{display:flex;align-items:center;gap:8px}
+#mic{background:#eef5f0;color:#125f49;border:1px solid #cfe0d5;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+#mic:hover{background:#dfece3}
+#mic.recording{background:#a43a28;color:#fff;border-color:#a43a28}
+.sign-out{margin-left:auto;background:none;border:0;color:#4e7961;font-size:12px;font-weight:700;cursor:pointer;padding:2px 6px;border-radius:6px}
+.sign-out:hover{background:#e1ece4;color:#125f49}
