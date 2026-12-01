@@ -125,6 +125,20 @@ function renderAnswer(content, data) {
     }
     content.append(card);
   }
+  if (data.suggested_topic) {
+    const wrap = node('div', 'followup-chips');
+    const yesBtn = node('button', 'followup-chip', 'YES');
+    yesBtn.type = 'button';
+    yesBtn.addEventListener('click', () => ask(data.suggested_topic));
+    const noBtn = node('button', 'followup-chip', 'NO');
+    noBtn.type = 'button';
+    noBtn.addEventListener('click', () => {
+      wrap.remove();
+      content.append(node('p', '', 'Nothing is found regarding the original query.'));
+    });
+    wrap.append(yesBtn, noBtn);
+    content.append(wrap);
+  }
   if (data.follow_ups?.length) {
     const wrap = node('div', 'followup-chips');
     for (const q of data.follow_ups) {
